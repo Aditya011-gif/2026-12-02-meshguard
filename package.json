@@ -1,0 +1,43 @@
+{
+  "name": "meshguard",
+  "version": "1.0.0",
+  "description": "MeshGuard — Zero-Trust IAM Blast-Radius Graph, Lateral-Movement Simulator & Least-Privilege Policy Compiler",
+  "private": true,
+  "scripts": {
+    "build:backend": "tsc -p tsconfig.json",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm run build:backend && npm run build:frontend",
+    "start": "node dist/backend/src/main.js",
+    "dev:backend": "tsx watch backend/src/main.ts",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "test": "tsx --test backend/test/*.test.ts",
+    "lint": "eslint backend/src backend/test api && npm --prefix frontend run lint",
+    "format": "prettier --write \"backend/**/*.ts\" \"api/**/*.ts\" \"frontend/src/**/*.{ts,css}\"",
+    "format:check": "prettier --check \"backend/**/*.ts\" \"api/**/*.ts\" \"frontend/src/**/*.{ts,css}\""
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.1",
+    "@nestjs/core": "^11.0.1",
+    "@nestjs/platform-express": "^11.0.1",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "express": "^5.1.0",
+    "js-yaml": "^4.1.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@types/express": "^5.0.1",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.13.10",
+    "eslint": "^9.22.0",
+    "prettier": "^3.5.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

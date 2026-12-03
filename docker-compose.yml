@@ -1,0 +1,17 @@
+services:
+  meshguard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      NODE_ENV: production
+      MESHGUARD_DB_PATH: /app/data/meshguard.db
+    volumes:
+      - meshguard_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  meshguard_data:
